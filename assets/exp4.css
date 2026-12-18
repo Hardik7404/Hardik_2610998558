@@ -1,0 +1,4 @@
+/* External stylesheet for Experiment 4 */
+p        { color: green;  border-left: 6px solid green;  padding: 8px 12px; margin: 10px 0; }
+.note    { color: blue;   border-left-color: blue; }
+#unique  { color: purple; border-left-color: purple; }

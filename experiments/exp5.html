@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 5 | Box Model &amp; CSS Units</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    /* Text formatting */
+    .text-demo { font-family: Georgia, serif; font-size: 1.1rem; letter-spacing: .5px; text-align: justify; }
+    .text-demo .big    { font-size: 1.6rem; font-weight: bold; text-transform: uppercase; color: var(--brand); }
+    .text-demo .under  { text-decoration: underline wavy var(--accent); }
+
+    /* Box model */
+    .margin-zone { background: #fde7c3; padding: 20px; display: inline-block; }
+    .box {
+      width: 220px;
+      padding: 24px;
+      margin: 0;
+      border: 8px solid var(--brand-dark);
+      background: #cfe0ff;
+      text-align: center;
+    }
+
+    /* Units */
+    .unit-box { background: var(--brand); color: #fff; padding: 8px 12px; margin: 8px 0; border-radius: 4px; }
+    .u-px  { width: 300px; }
+    .u-em  { width: 20em; }
+    .u-rem { width: 20rem; }
+    .u-pct { width: 50%; }
+    .unit-parent { font-size: 14px; max-width: 100%; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar"><a href="../index.html">&larr; Back to Index</a><span>Experiment 5</span></header>
+
+  <main class="exp">
+    <h1>Box Model &amp; CSS Units</h1>
+    <p class="aim"><strong>Aim:</strong> Apply text formatting, backgrounds, borders, padding and margins; compare em, rem, % and px.</p>
+
+    <section class="panel text-demo">
+      <h2>Text Formatting</h2>
+      <p><span class="big">Styled heading text</span></p>
+      <p>This paragraph uses a serif font, letter spacing and justified alignment. A <span class="under">wavy underline</span> highlights a phrase.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Box Model</h2>
+      <div class="margin-zone">
+        <div class="box">Content<br><small>padding 24px, border 8px</small></div>
+      </div>
+      <p><small>Orange = margin area, dark blue = border, light blue = padding + content.</small></p>
+    </section>
+
+    <section class="panel">
+      <h2>CSS Units</h2>
+      <div class="unit-parent">
+        <div class="unit-box u-px">width: 300px</div>
+        <div class="unit-box u-em">width: 20em (parent font-size 14px = 280px)</div>
+        <div class="unit-box u-rem">width: 20rem (root 16px = 320px)</div>
+        <div class="unit-box u-pct">width: 50% of parent</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

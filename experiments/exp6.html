@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport meta tag: required for mobile responsiveness -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 6 | Flexbox &amp; Responsive Design</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    /* Flexbox navbar */
+    .demo-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--brand-dark);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+    }
+    .demo-nav ul { display: flex; gap: 20px; list-style: none; }
+    .demo-nav a  { color: #fff; text-decoration: none; }
+    .demo-nav a:hover { color: var(--accent); }
+
+    /* Responsive cards */
+    .layout { display: flex; gap: 14px; flex-wrap: wrap; }
+    .layout div {
+      flex: 1 1 200px;
+      min-width: 180px;
+      max-width: 100%;
+      padding: 24px;
+      border-radius: 8px;
+      color: #fff;
+      text-align: center;
+      background: var(--brand);
+    }
+
+    #screen-label::after { content: "Desktop layout (above 768px)"; }
+
+    /* Tablet and below: stack navbar */
+    @media (max-width: 768px) {
+      .demo-nav { flex-direction: column; gap: 10px; }
+      .layout div { background: #0f766e; }
+      #screen-label::after { content: "Tablet layout (768px and below)"; }
+    }
+
+    /* Mobile: stack menu and cards vertically */
+    @media (max-width: 480px) {
+      .demo-nav ul { flex-direction: column; align-items: center; gap: 8px; }
+      .layout { flex-direction: column; }
+      .layout div { background: #b45309; }
+      #screen-label::after { content: "Mobile layout (480px and below)"; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar"><a href="../index.html">&larr; Back to Index</a><span>Experiment 6</span></header>
+
+  <main class="exp">
+    <h1>Flexbox &amp; Responsive Design</h1>
+    <p class="aim"><strong>Aim:</strong> Build a responsive navbar with Flexbox and adapt the layout using media queries.</p>
+
+    <section class="panel">
+      <h2>Responsive Navbar</h2>
+      <nav class="demo-nav">
+        <strong>BrandName</strong>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section class="panel">
+      <h2>Adaptive Layout</h2>
+      <p>Current: <strong id="screen-label"></strong></p>
+      <br>
+      <div class="layout">
+        <div>Box 1</div>
+        <div>Box 2</div>
+        <div>Box 3</div>
+      </div>
+      <p><small>Resize the browser window to see the colour and layout change.</small></p>
+    </section>
+  </main>
+</body>
+</html>

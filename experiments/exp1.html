@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 1 | Client–Server &amp; HTTP</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .flow { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center; }
+    .node { padding: 14px 22px; border-radius: 8px; background: var(--brand); color: #fff; font-weight: 600; }
+    .node.server { background: var(--accent); color: #1b2430; }
+    .arrows { font-size: .85rem; color: #52606f; }
+    button { padding: 10px 20px; border: 0; border-radius: 6px; background: var(--brand); color: #fff; font-size: 1rem; cursor: pointer; }
+    button:hover { background: var(--brand-dark); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; font-size: .92rem; }
+    th { background: #eef2f8; }
+    code { background: #eef2f8; padding: 1px 6px; border-radius: 4px; }
+    #result { margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <header class="topbar"><a href="../index.html">&larr; Back to Index</a><span>Experiment 1</span></header>
+
+  <main class="exp">
+    <h1>Client–Server Architecture &amp; HTTP</h1>
+    <p class="aim"><strong>Aim:</strong> Explain client–server architecture and observe an HTTP request and response.</p>
+
+    <section class="panel">
+      <h2>Client–Server Model</h2>
+      <div class="flow">
+        <div class="node">Client<br><small>Browser</small></div>
+        <div class="arrows">HTTP Request &rarr;<br>&larr; HTTP Response</div>
+        <div class="node server">Server<br><small>GitHub Pages</small></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Live HTTP Request</h2>
+      <p>Click the button to send a <code>GET</code> request to this page and view the response.</p>
+      <br>
+      <button id="send">Send GET Request</button>
+      <div id="result"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Common Status Codes</h2>
+      <table>
+        <tr><th>Code</th><th>Meaning</th></tr>
+        <tr><td>200</td><td>OK: request succeeded</td></tr>
+        <tr><td>301</td><td>Moved permanently</td></tr>
+        <tr><td>404</td><td>Not found</td></tr>
+        <tr><td>500</td><td>Internal server error</td></tr>
+      </table>
+    </section>
+
+    <p class="aim">Tip: press <strong>F12</strong> &rarr; <em>Network</em> tab, reload this page and click the first request to see the same data in Developer Tools.</p>
+  </main>
+
+  <script>
+    const output = document.getElementById("result");
+
+    document.getElementById("send").addEventListener("click", async () => {
+      const start = performance.now();
+      try {
+        const response = await fetch(location.href, { method: "GET" });
+        const time = Math.round(performance.now() - start);
+        const rows = [
+          ["Request Method", "GET"],
+          ["Request URL", location.href],
+          ["Status", `${response.status} ${response.statusText}`],
+          ["Content-Type", response.headers.get("content-type") || "n/a"],
+          ["Server", response.headers.get("server") || "n/a"],
+          ["Date", response.headers.get("date") || "n/a"],
+          ["Response Time", `${time} ms`]
+        ];
+        output.innerHTML = "<table>" +
+          rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("") + "</table>";
+      } catch (err) {
+        output.textContent = "Request failed. Open this page through GitHub Pages or a local server (not file://).";
+      }
+    });
+  </script>
+</body>
+</html>

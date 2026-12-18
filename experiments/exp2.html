@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 2 | Blog Webpage</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .blog { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .blog header { background: var(--brand-dark); color: #fff; padding: 22px; }
+    .blog main   { padding: 22px; }
+    .blog img    { width: 100%; border-radius: 8px; margin: 12px 0; }
+    .blog h2     { margin-top: 18px; color: var(--brand-dark); }
+    .blog ul, .blog ol { margin: 8px 0 8px 24px; }
+    .blog footer { background: #eef2f8; padding: 14px 22px; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar"><a href="../index.html">&larr; Back to Index</a><span>Experiment 2</span></header>
+
+  <div class="exp">
+    <h1>Basic Blog Webpage</h1>
+    <p class="aim"><strong>Aim:</strong> Build a blog page using semantic tags, lists, an image, and internal and external links.</p>
+
+    <article class="blog">
+      <header>
+        <h1>My First Web Dev Blog</h1>
+        <p>Posted by a first-year student</p>
+      </header>
+
+      <main>
+        <img src="../assets/blog.svg" alt="Decorative banner reading web">
+
+        <p>Every website starts with HTML. It gives a page its structure, and CSS then gives it style.</p>
+
+        <h2>Why Semantic HTML?</h2>
+        <ul>
+          <li>Easier for people to read</li>
+          <li>Better for search engines (SEO)</li>
+          <li>Helps screen readers</li>
+        </ul>
+
+        <h2>Steps to Build a Page</h2>
+        <ol>
+          <li>Create an <code>index.html</code> file</li>
+          <li>Add the page structure</li>
+          <li>Write the content</li>
+          <li>Open it in a browser</li>
+        </ol>
+
+        <h2>Useful Links</h2>
+        <ul>
+          <li><a href="../index.html">Internal link: Lab home</a></li>
+          <li><a href="exp3.html">Internal link: Next experiment</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">External link: MDN HTML docs</a></li>
+          <li><a href="https://validator.w3.org" target="_blank" rel="noopener">External link: W3C Validator</a></li>
+        </ul>
+      </main>
+
+      <footer>&copy; 2026 Web Technologies Lab</footer>
+    </article>
+  </div>
+</body>
+</html>

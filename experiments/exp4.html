@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 4 | CSS Selectors &amp; Specificity</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <!-- External CSS: p green, .note blue, #unique purple -->
+  <link rel="stylesheet" href="../assets/exp4.css">
+  <style>
+    /* Internal CSS: loaded after external, same specificity as p so it wins */
+    p { color: orange; border-left-color: orange; }
+  </style>
+</head>
+<body>
+  <header class="topbar"><a href="../index.html">&larr; Back to Index</a><span>Experiment 4</span></header>
+
+  <main class="exp">
+    <h1>CSS Selectors &amp; Specificity</h1>
+    <p class="aim" style="color: inherit; border-left-color: var(--accent);">
+      <strong>Aim:</strong> Combine inline, internal and external CSS to see which rule wins.
+    </p>
+
+    <section class="panel">
+      <h2>Result</h2>
+      <p>1. Element selector: internal <code>p</code> (orange) beats external <code>p</code> (green) because it comes later.</p>
+      <p class="note">2. Class selector: <code>.note</code> (blue) beats the <code>p</code> element rules.</p>
+      <p class="note" id="unique">3. ID selector: <code>#unique</code> (purple) beats the class.</p>
+      <p class="note" id="unique" style="color: crimson; border-left-color: crimson;">4. Inline style (crimson) beats everything above.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Specificity Order</h2>
+      <p>Inline &gt; ID &gt; Class &gt; Element. When specificity is equal, the later rule wins.</p>
+    </section>
+  </main>
+</body>
+</html>
